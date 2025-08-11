@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System: Warm, inviting church theme
+   - All colors in HSL
+   - Gradients, shadows, motion tokens
+*/
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 28 45% 98%; /* warm off-white */
+    --foreground: 26 18% 15%; /* deep brown */
+
+    --card: 0 0% 100%;
+    --card-foreground: 26 18% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 26 18% 15%;
+
+    /* Brand */
+    --primary: 28 92% 50%; /* amber/orange */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 28 40% 92%; /* pale amber */
+    --secondary-foreground: 26 18% 20%;
+
+    --muted: 28 36% 94%;
+    --muted-foreground: 26 10% 40%;
+
+    --accent: 262 83% 58%; /* gentle violet accent */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 28 25% 88%;
+    --input: 28 25% 88%;
+    --ring: 28 92% 50%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 28 40% 96%;
+    --sidebar-foreground: 26 18% 20%;
+    --sidebar-primary: 28 92% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 28 36% 94%;
+    --sidebar-accent-foreground: 26 18% 20%;
+    --sidebar-border: 28 25% 88%;
+    --sidebar-ring: 28 92% 50%;
+
+    /* Gradients & Shadows */
+    --gradient-hero: linear-gradient(120deg, hsl(28 92% 55% / 0.9), hsl(20 90% 60% / 0.9));
+    --gradient-soft: linear-gradient(180deg, hsl(28 45% 98%), hsl(28 36% 94%));
+    --shadow-elegant: 0 10px 30px -10px hsl(28 92% 50% / 0.25);
+    --shadow-glow: 0 0 40px hsl(28 92% 50% / 0.35);
+    --hero-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 26 18% 10%;
+    --foreground: 28 45% 98%;
+
+    --card: 26 18% 12%;
+    --card-foreground: 28 45% 98%;
+
+    --popover: 26 18% 12%;
+    --popover-foreground: 28 45% 98%;
+
+    --primary: 28 92% 55%;
+    --primary-foreground: 26 18% 12%;
+
+    --secondary: 26 14% 18%;
+    --secondary-foreground: 28 45% 98%;
+
+    --muted: 26 14% 18%;
+    --muted-foreground: 28 12% 72%;
+
+    --accent: 262 83% 68%;
+    --accent-foreground: 26 18% 12%;
+
+    --destructive: 0 80% 40%;
+    --destructive-foreground: 28 45% 98%;
+
+    --border: 26 14% 22%;
+    --input: 26 14% 22%;
+    --ring: 28 92% 55%;
+
+    --sidebar-background: 26 18% 12%;
+    --sidebar-foreground: 28 45% 98%;
+    --sidebar-primary: 28 92% 55%;
+    --sidebar-primary-foreground: 26 18% 12%;
+    --sidebar-accent: 26 14% 18%;
+    --sidebar-accent-foreground: 28 45% 98%;
+    --sidebar-border: 26 14% 18%;
+    --sidebar-ring: 28 92% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: var(--gradient-soft);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .bg-hero-gradient { background-image: var(--gradient-hero); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .hover-scale { @apply transition-transform duration-200 hover:scale-105; }
+  .story-link { @apply relative inline-block after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-right after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-bottom-left; }
+  .btn-hero { color: hsl(var(--hero-foreground)); background-image: var(--gradient-hero); box-shadow: var(--shadow-elegant); transition: all 0.25s ease; }
+  .btn-hero:hover { box-shadow: var(--shadow-glow); filter: brightness(0.98); }
+}
